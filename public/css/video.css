@@ -1,0 +1,492 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #ffffff;
+    font-family: "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+    color: #000000;
+}
+
+/* Cabeçalho (compatível com componentização do header) */
+header {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+header a:has(h1) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #000000;
+    flex-shrink: 0;
+}
+
+header a:has(h1) img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+}
+
+header a:has(h1) h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    color: #000000;
+}
+
+/* Barra de pesquisa */
+header div:has(> #pesquisa) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    max-width: 480px;
+    margin: 0 16px;
+}
+
+#pesquisa {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    background-color: #ffffff;
+    border: 1px solid #c6c6c6;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+#pesquisa::placeholder {
+    color: #b3b3b3;
+    opacity: 1;
+}
+
+#pesquisa:focus {
+    border-color: #888888;
+}
+
+#botaoPesquisar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #eb0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#botaoPesquisar:hover {
+    background-color: #cc0000;
+}
+
+#botaoPesquisar:active {
+    transform: scale(0.96);
+}
+
+#botaoPesquisar img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+}
+
+/* Ações do usuário */
+header div:has(> #botaoMeusVideos) {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-shrink: 0;
+}
+
+#botaoMeusVideos {
+    height: 36px;
+    padding: 0 22px;
+    background-color: #777777;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+#botaoMeusVideos:hover {
+    background-color: #626262;
+}
+
+#botaoMeusVideos:active {
+    background-color: #525252;
+}
+
+header div:has(> #botaoMeusVideos) a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+header div:has(> #botaoMeusVideos) a img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #757575;
+    padding: 2px;
+    background-color: #ffffff;
+    object-fit: cover;
+    display: block;
+}
+
+/* Coluna principal da página de vídeo (independente de wrappers de componentes) */
+#player-container,
+#descricao-container,
+#comentarios-container {
+    width: 100%;
+    max-width: 1020px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+/* Player e metadados do vídeo */
+#player-container {
+    margin-top: 12px;
+}
+
+#video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #cbd3dc;
+    display: block;
+    object-fit: contain;
+}
+
+#player-container div:has(> div > #videoTitulo) {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+#player-container div:has(> #videoTitulo) {
+    min-width: 0;
+    flex: 1;
+}
+
+#videoTitulo {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+    overflow-wrap: break-word;
+}
+
+#videoVisualizacoes {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #333333;
+}
+
+#player-container div:has(> #botaoCurtir) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+#botaoCurtir {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+#botaoCurtir:hover {
+    opacity: 0.85;
+    transform: scale(1.06);
+}
+
+#botaoCurtir:active {
+    transform: scale(0.95);
+}
+
+#botaoCurtir img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+}
+
+#videoCurtidas {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1;
+    color: #111111;
+}
+
+#player-container div:has(> #canalFoto) {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#canalFoto {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #757575;
+    padding: 2px;
+    background-color: #ffffff;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+}
+
+#canalNome {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000000;
+    overflow-wrap: break-word;
+}
+
+/* Seção de descrição */
+#descricao-container {
+    margin-top: 28px;
+}
+
+#descricao-container h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000000;
+}
+
+#videoDescricao {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #111111;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+/* Seção de comentários */
+#comentarios-container {
+    margin-top: 28px;
+    margin-bottom: 64px;
+}
+
+#comentarios-container h3:not(#listaComentarios h3) {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000000;
+}
+
+#botaoAdicionarComentario {
+    width: 100%;
+    height: 32px;
+    margin-top: 10px;
+    padding: 0 16px;
+    background-color: #0047ab;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#botaoAdicionarComentario:hover {
+    background-color: #00398c;
+}
+
+#botaoAdicionarComentario:active {
+    background-color: #002e70;
+}
+
+/* Lista e cards de comentários (compatível com componentes inseridos dinamicamente) */
+#listaComentarios {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#listaComentarios > :not(template) {
+    width: 100%;
+    min-width: 0;
+    background-color: #eef1f4;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#listaComentarios h3,
+#listaComentarios h4,
+#listaComentarios h5,
+#listaComentarios h6,
+#listaComentarios .comentario-autor {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #000000;
+    margin-bottom: 4px;
+    overflow-wrap: break-word;
+}
+
+#listaComentarios p,
+#listaComentarios .comentario-texto {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #111111;
+    margin-bottom: 4px;
+    overflow-wrap: break-word;
+}
+
+#listaComentarios p:last-child,
+#listaComentarios .comentario-texto:last-child {
+    margin-bottom: 0;
+}
+
+#listaComentarios strong {
+    font-weight: 700;
+    color: #000000;
+}
+
+#listaComentarios button,
+#listaComentarios .btn-excluir,
+#listaComentarios .botao-excluir {
+    min-width: 112px;
+    height: 30px;
+    margin-top: 12px;
+    padding: 0 20px;
+    background-color: #ff0000;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#listaComentarios button:hover,
+#listaComentarios .btn-excluir:hover,
+#listaComentarios .botao-excluir:hover {
+    background-color: #d90000;
+}
+
+#listaComentarios button:active,
+#listaComentarios .btn-excluir:active,
+#listaComentarios .botao-excluir:active {
+    background-color: #b80000;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+    header {
+        padding: 20px 24px;
+        flex-wrap: wrap;
+    }
+
+    header div:has(> #pesquisa) {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin: 4px 0 0;
+    }
+
+    #player-container,
+    #descricao-container,
+    #comentarios-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    #comentarios-container {
+        margin-bottom: 48px;
+    }
+}
+
+@media (max-width: 580px) {
+    header {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    header a:has(h1) img {
+        width: 40px;
+        height: 40px;
+    }
+
+    header a:has(h1) h1 {
+        font-size: 24px;
+    }
+
+    header div:has(> #botaoMeusVideos) {
+        gap: 14px;
+    }
+
+    #botaoMeusVideos {
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    #player-container,
+    #descricao-container,
+    #comentarios-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #videoTitulo {
+        font-size: 18px;
+    }
+
+    #listaComentarios > :not(template) {
+        padding: 14px 16px;
+    }
+}

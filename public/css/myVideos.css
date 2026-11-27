@@ -1,0 +1,489 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #ffffff;
+    font-family: "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+    color: #000000;
+}
+
+/* Cabeçalho (compatível com componentização do header) */
+header {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+header a:has(h1) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #000000;
+    flex-shrink: 0;
+}
+
+header a:has(h1) img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+}
+
+header a:has(h1) h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    color: #000000;
+}
+
+/* Barra de pesquisa */
+header div:has(> #pesquisa) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    max-width: 480px;
+    margin: 0 16px;
+}
+
+#pesquisa {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    background-color: #ffffff;
+    border: 1px solid #c6c6c6;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+#pesquisa::placeholder {
+    color: #b3b3b3;
+    opacity: 1;
+}
+
+#pesquisa:focus {
+    border-color: #888888;
+}
+
+#botaoPesquisar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #eb0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#botaoPesquisar:hover {
+    background-color: #cc0000;
+}
+
+#botaoPesquisar:active {
+    transform: scale(0.96);
+}
+
+#botaoPesquisar img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+}
+
+/* Ações do usuário */
+header div:has(> #botaoMeusVideos) {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-shrink: 0;
+}
+
+#botaoMeusVideos {
+    height: 36px;
+    padding: 0 22px;
+    background-color: #777777;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+#botaoMeusVideos:hover {
+    background-color: #626262;
+}
+
+#botaoMeusVideos:active {
+    background-color: #525252;
+}
+
+header div:has(> #botaoMeusVideos) a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+header div:has(> #botaoMeusVideos) a img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #757575;
+    padding: 2px;
+    background-color: #ffffff;
+    object-fit: cover;
+    display: block;
+}
+
+/* Seção Meus Vídeos */
+#meus-videos-container {
+    width: 100%;
+    max-width: 1020px;
+    margin: 12px auto 64px;
+    padding: 0 32px;
+}
+
+#meus-videos-container h2:not(#lista-meus-videos h2) {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+}
+
+#botaoAdicionarVideo {
+    width: 100%;
+    height: 32px;
+    margin-top: 12px;
+    padding: 0 16px;
+    background-color: #0047ab;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#botaoAdicionarVideo:hover {
+    background-color: #00398c;
+}
+
+#botaoAdicionarVideo:active {
+    background-color: #002e70;
+}
+
+/* Lista e cards de vídeos (compatível com componentes inseridos dinamicamente) */
+#lista-meus-videos {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#lista-meus-videos> :not(template) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Card direto no container OU encapsulado por um componente wrapper */
+#lista-meus-videos > :not(template):not(:has(> :only-child)),
+#lista-meus-videos > :not(template) > :only-child:has(> :nth-child(2)) {
+    width: 100%;
+    min-width: 0;
+    background-color: #eef1f4;
+    padding: 24px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 24px;
+}
+
+/* Bloco superior agrupando thumbnail + informações (com ou sem wrapper no texto) */
+#lista-meus-videos :is(div, section, header, a):has(img):has(h1, h2, h3, h4, h5, h6, p, .video-titulo):not(:has(button)) {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+    text-decoration: none;
+    color: inherit;
+}
+
+#lista-meus-videos :is(div, section, header, a):has(img):has(h1, h2, h3, h4, h5, h6, p, .video-titulo):not(:has(button))> :is(img, div:has(> img), a:has(> img)) {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+#lista-meus-videos :is(div, section, header, a):has(img):has(h1, h2, h3, h4, h5, h6, p, .video-titulo):not(:has(button))> :not(img):not(:has(img)) {
+    grid-column: 2;
+    min-width: 0;
+}
+
+/* Wrapper dedicado apenas à thumbnail */
+#lista-meus-videos :is(div, a):has(> img):not(:has(h1, h2, h3, h4, h5, h6, p, .video-titulo, button)) {
+    display: block;
+    width: 260px;
+    flex: 0 0 260px;
+    text-decoration: none;
+}
+
+#lista-meus-videos :is(div, a):has(> img):not(:has(h1, h2, h3, h4, h5, h6, p, .video-titulo, button)) img {
+    width: 100%;
+}
+
+/* Thumbnail direta */
+#lista-meus-videos img {
+    width: 260px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background-color: #cbd3dc;
+    flex-shrink: 0;
+}
+
+/* Bloco de informações (quando irmão direto da thumbnail no card) */
+#lista-meus-videos :is(div, section):has(> :is(h1, h2, h3, h4, h5, h6, .video-titulo)):not(:has(img)):not(:has(button)) {
+    flex: 1 1 calc(100% - 284px);
+    min-width: 220px;
+}
+
+#lista-meus-videos h1,
+#lista-meus-videos h2,
+#lista-meus-videos h3,
+#lista-meus-videos h4,
+#lista-meus-videos h5,
+#lista-meus-videos h6,
+#lista-meus-videos .video-titulo {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000000;
+    overflow-wrap: break-word;
+}
+
+#lista-meus-videos p,
+#lista-meus-videos .video-visualizacoes {
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #222222;
+    overflow-wrap: break-word;
+}
+
+/* Container de ações (Editar / Excluir), caso agrupado */
+#lista-meus-videos :is(div, section, footer):has(> button):not(:has(img)) {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+/* Botões dos cards */
+#lista-meus-videos button {
+    width: 190px;
+    height: 30px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#lista-meus-videos button:first-of-type {
+    background-color: #ff9447;
+}
+
+#lista-meus-videos button:first-of-type:hover {
+    background-color: #eb8136;
+}
+
+#lista-meus-videos button:first-of-type:active {
+    background-color: #d67028;
+}
+
+#lista-meus-videos button:nth-of-type(2) {
+    background-color: #ff0000;
+}
+
+#lista-meus-videos button:nth-of-type(2):hover {
+    background-color: #d90000;
+}
+
+#lista-meus-videos button:nth-of-type(2):active {
+    background-color: #b80000;
+}
+
+#lista-meus-videos .editar,
+#lista-meus-videos .btn-editar,
+#lista-meus-videos .botao-editar,
+#lista-meus-videos [id*="Editar"],
+#lista-meus-videos [id*="editar"] {
+    background-color: #ff9447;
+}
+
+#lista-meus-videos .editar:hover,
+#lista-meus-videos .btn-editar:hover,
+#lista-meus-videos .botao-editar:hover,
+#lista-meus-videos [id*="Editar"]:hover,
+#lista-meus-videos [id*="editar"]:hover {
+    background-color: #eb8136;
+}
+
+#lista-meus-videos .editar:active,
+#lista-meus-videos .btn-editar:active,
+#lista-meus-videos .botao-editar:active,
+#lista-meus-videos [id*="Editar"]:active,
+#lista-meus-videos [id*="editar"]:active {
+    background-color: #d67028;
+}
+
+#lista-meus-videos .excluir,
+#lista-meus-videos .btn-excluir,
+#lista-meus-videos .botao-excluir,
+#lista-meus-videos [id*="Excluir"],
+#lista-meus-videos [id*="excluir"] {
+    background-color: #ff0000;
+}
+
+#lista-meus-videos .excluir:hover,
+#lista-meus-videos .btn-excluir:hover,
+#lista-meus-videos .botao-excluir:hover,
+#lista-meus-videos [id*="Excluir"]:hover,
+#lista-meus-videos [id*="excluir"]:hover {
+    background-color: #d90000;
+}
+
+#lista-meus-videos .excluir:active,
+#lista-meus-videos .btn-excluir:active,
+#lista-meus-videos .botao-excluir:active,
+#lista-meus-videos [id*="Excluir"]:active,
+#lista-meus-videos [id*="excluir"]:active {
+    background-color: #b80000;
+}
+
+/* Responsividade */
+@media (max-width: 960px) {
+    header {
+        padding: 20px 24px;
+        flex-wrap: wrap;
+    }
+
+    header div:has(> #pesquisa) {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin: 4px 0 0;
+    }
+
+    #meus-videos-container {
+        padding: 0 24px;
+        margin-bottom: 48px;
+    }
+}
+
+@media (max-width: 640px) {
+    #lista-meus-videos > :not(template):not(:has(> :only-child)),
+    #lista-meus-videos > :not(template) > :only-child:has(> :nth-child(2)) {
+        padding: 18px;
+    }
+
+    #lista-meus-videos :is(div, section, header, a):has(img):has(h1, h2, h3, h4, h5, h6, p, .video-titulo):not(:has(button)) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        row-gap: 10px;
+    }
+
+    #lista-meus-videos :is(div, section, header, a):has(img):has(h1, h2, h3, h4, h5, h6, p, .video-titulo):not(:has(button))> :is(img, div:has(> img), a:has(> img)),
+    #lista-meus-videos :is(div, section, header, a):has(img):has(h1, h2, h3, h4, h5, h6, p, .video-titulo):not(:has(button))> :not(img):not(:has(img)) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    #lista-meus-videos img,
+    #lista-meus-videos :is(div, a):has(> img):not(:has(h1, h2, h3, h4, h5, h6, p, .video-titulo, button)) {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    #lista-meus-videos :is(div, section):has(> :is(h1, h2, h3, h4, h5, h6, .video-titulo)):not(:has(img)):not(:has(button)) {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    #lista-meus-videos button {
+        flex: 1 1 130px;
+        width: auto;
+    }
+}
+
+@media (max-width: 580px) {
+    header {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    header a:has(h1) img {
+        width: 40px;
+        height: 40px;
+    }
+
+    header a:has(h1) h1 {
+        font-size: 24px;
+    }
+
+    header div:has(> #botaoMeusVideos) {
+        gap: 14px;
+    }
+
+    #botaoMeusVideos {
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    #meus-videos-container {
+        padding: 0 16px;
+    }
+
+    #meus-videos-container h2:not(#lista-meus-videos h2) {
+        font-size: 19px;
+    }
+}
