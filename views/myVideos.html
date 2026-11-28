@@ -18,15 +18,16 @@
         </a>
 
         <div>
-            <input id="pesquisa" placeholder="Pesquisar vídeos">
-            <button id="botaoPesquisar">
+            <input id="pesquisa" type="search" placeholder="Pesquisar vídeos">
+            <button id="botaoPesquisar" type="button">
                 <img src="../public/images/lupa.png" alt="Pesquisar">
             </button>
         </div>
 
         <div>
-            <button id="botaoMeusVideos">Meus vídeos</button>
-            <a href="index.html">
+            <button id="botaoMeusVideos" type="button">Meus vídeos</button>
+            <a href="index.html" class="perfil-link" title="Trocar usuário">
+                <span id="nomeUsuarioLogado" class="usuario-logado"></span>
                 <img src="../public/images/perfil.png" alt="Perfil">
             </a>
         </div>
@@ -34,9 +35,127 @@
 
     <section id="meus-videos-container">
         <h2>Meus vídeos</h2>
-        <button id="botaoAdicionarVideo">Adicionar novo vídeo</button>
-        <div id="listaMeusVideos"></div>
+        <button id="botaoAdicionarVideo" type="button">Adicionar novo vídeo</button>
+
+        <dialog id="modal-novo-video" class="modal-video" aria-labelledby="tituloModalNovoVideo">
+            <form id="form-novo-video" class="painel-formulario" enctype="multipart/form-data">
+                <div class="modal-cabecalho">
+                    <h3 id="tituloModalNovoVideo">Publicar novo vídeo</h3>
+                    <button type="button" id="botaoFecharModalNovoVideo" class="btn-fechar-modal"
+                        aria-label="Fechar modal">&times;</button>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="novoVideoMiniatura">Imagem de miniatura</label>
+                    <input type="file" id="novoVideoMiniatura" name="miniatura" accept="image/*" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="novoVideoArquivo">Arquivo de vídeo</label>
+                    <input type="file" id="novoVideoArquivo" name="video" accept="video/*" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="novoVideoTitulo">Título</label>
+                    <input type="text" id="novoVideoTitulo" name="titulo" placeholder="Digite o título do vídeo"
+                        required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="novoVideoDescricao">Descrição</label>
+                    <textarea id="novoVideoDescricao" name="descricao" rows="4"
+                        placeholder="Digite a descrição do vídeo" required></textarea>
+                </div>
+
+                <div class="acoes-formulario">
+                    <button type="submit" class="btn-confirmar">Publicar vídeo</button>
+                    <button type="button" id="botaoCancelarNovoVideo" class="btn-cancelar">Cancelar</button>
+                </div>
+            </form>
+        </dialog>
+
+        <form id="form-editar-video" class="painel-formulario" hidden>
+            <h3>Editar vídeo</h3>
+            <input type="hidden" id="editarVideoId" name="id">
+
+            <div class="campo-formulario">
+                <label for="editarVideoTitulo">Título</label>
+                <input type="text" id="editarVideoTitulo" name="titulo" placeholder="Novo título do vídeo" required>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="editarVideoDescricao">Descrição</label>
+                <textarea id="editarVideoDescricao" name="descricao" rows="4" placeholder="Nova descrição do vídeo"
+                    required></textarea>
+            </div>
+
+            <div class="acoes-formulario">
+                <button type="submit" class="btn-confirmar">Salvar alterações</button>
+                <button type="button" id="botaoCancelarEditarVideo" class="btn-cancelar">Cancelar</button>
+            </div>
+        </form>
+
+        <p id="mensagemSemVideos" class="mensagem-vazia" hidden>Você ainda não publicou nenhum vídeo.</p>
+
+        <div id="lista-meus-videos">
+            <article class="card-meu-video">
+                <a class="meu-video-link" href="#">
+                    <img class="video-miniatura" src="../public/images/TubeTube.png" alt="">
+                    <div>
+                        <h3 class="video-titulo">ATTACK ON TITAN</h3>
+                        <p class="video-visualizacoes">1090</p>
+                    </div>
+                </a>
+
+                <div class="acoes-meu-video">
+                    <button type="button" class="btn-editar">Editar</button>
+                    <button type="button" class="btn-excluir">Excluir</button>
+                </div>
+            </article>
+
+            <template id="template-meu-video">
+                <article class="card-meu-video">
+                    <a class="meu-video-link" href="#">
+                        <img class="video-miniatura" src="" alt="">
+                        <div>
+                            <h3 class="video-titulo"></h3>
+                            <p class="video-visualizacoes"></p>
+                        </div>
+                    </a>
+
+                    <div class="acoes-meu-video">
+                        <button type="button" class="btn-editar">Editar</button>
+                        <button type="button" class="btn-excluir">Excluir</button>
+                    </div>
+                </article>
+            </template>
+        </div>
     </section>
+
+    <script>
+        const botaoAdicionarVideo = document.getElementById('botaoAdicionarVideo');
+        const modalNovoVideo = document.getElementById('modal-novo-video');
+        const botaoCancelarNovoVideo = document.getElementById('botaoCancelarNovoVideo');
+        const botaoFecharModalNovoVideo = document.getElementById('botaoFecharModalNovoVideo');
+
+        botaoAdicionarVideo.addEventListener('click', () => {
+            modalNovoVideo.showModal();
+        });
+
+        botaoCancelarNovoVideo.addEventListener('click', () => {
+            modalNovoVideo.close();
+        });
+
+        botaoFecharModalNovoVideo.addEventListener('click', () => {
+            modalNovoVideo.close();
+        });
+
+        modalNovoVideo.addEventListener('click', (event) => {
+            if (event.target === modalNovoVideo) {
+                modalNovoVideo.close();
+            }
+        });
+    </script>
 
 </body>
 

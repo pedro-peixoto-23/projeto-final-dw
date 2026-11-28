@@ -11,6 +11,10 @@ body {
     color: #000000;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* Cabeçalho (compatível com componentização do header) */
 header {
     width: 100%;
@@ -147,9 +151,24 @@ header div:has(> #botaoMeusVideos) a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     text-decoration: none;
-    border-radius: 50%;
+    color: #333333;
     flex-shrink: 0;
+}
+
+.usuario-logado {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.usuario-logado:empty {
+    display: none;
 }
 
 header div:has(> #botaoMeusVideos) a img {
@@ -200,6 +219,175 @@ header div:has(> #botaoMeusVideos) a img {
 
 #botaoAdicionarVideo:active {
     background-color: #002e70;
+}
+
+/* Modal de publicação de vídeo */
+.modal-video {
+    width: min(540px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    border: none;
+    background-color: #eef1f4;
+    overflow-y: auto;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-video:not([open]) {
+    display: none;
+}
+
+.modal-video::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-video .painel-formulario {
+    margin-top: 0;
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.btn-fechar-modal {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: transparent;
+    font-size: 22px;
+    line-height: 1;
+    color: #555555;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-fechar-modal:hover {
+    color: #000000;
+    background-color: #dfe4ea;
+}
+
+/* Formulários de publicação e edição */
+.painel-formulario {
+    margin-top: 20px;
+    padding: 24px 28px;
+    background-color: #eef1f4;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.painel-formulario h3 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-formulario label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.campo-formulario input[type="text"],
+.campo-formulario textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border: 1px solid #c6c6c6;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.campo-formulario textarea {
+    resize: vertical;
+    min-height: 88px;
+}
+
+.campo-formulario input[type="text"]:focus,
+.campo-formulario textarea:focus {
+    border-color: #888888;
+}
+
+.campo-formulario input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    background-color: #ffffff;
+    border: 1px solid #c6c6c6;
+    font-family: inherit;
+    font-size: 13px;
+    color: #333333;
+    cursor: pointer;
+}
+
+.acoes-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.acoes-formulario .btn-confirmar,
+.acoes-formulario .btn-cancelar {
+    height: 34px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.acoes-formulario .btn-confirmar {
+    background-color: #0047ab;
+}
+
+.acoes-formulario .btn-confirmar:hover {
+    background-color: #00398c;
+}
+
+.acoes-formulario .btn-confirmar:active {
+    background-color: #002e70;
+}
+
+.acoes-formulario .btn-cancelar {
+    background-color: #777777;
+}
+
+.acoes-formulario .btn-cancelar:hover {
+    background-color: #626262;
+}
+
+.acoes-formulario .btn-cancelar:active {
+    background-color: #525252;
+}
+
+.mensagem-vazia {
+    margin-top: 28px;
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 15px;
+    color: #555555;
+    background-color: #eef1f4;
 }
 
 /* Lista e cards de vídeos (compatível com componentes inseridos dinamicamente) */
@@ -421,6 +609,15 @@ header div:has(> #botaoMeusVideos) a img {
 }
 
 @media (max-width: 640px) {
+    .painel-formulario {
+        padding: 18px;
+    }
+
+    .acoes-formulario .btn-confirmar,
+    .acoes-formulario .btn-cancelar {
+        flex: 1 1 130px;
+    }
+
     #lista-meus-videos > :not(template):not(:has(> :only-child)),
     #lista-meus-videos > :not(template) > :only-child:has(> :nth-child(2)) {
         padding: 18px;
@@ -472,6 +669,10 @@ header div:has(> #botaoMeusVideos) a img {
 
     header div:has(> #botaoMeusVideos) {
         gap: 14px;
+    }
+
+    .usuario-logado {
+        display: none;
     }
 
     #botaoMeusVideos {
