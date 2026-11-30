@@ -1,5 +1,9 @@
 const secaoFeed = document.getElementById('feed-videos');
 const mensagemFeedVazio = document.getElementById('mensagemFeedVazio');
+const inputPesquisa = document.getElementById('pesquisa');
+const botaoPesquisar = document.getElementById('botaoPesquisar');
+
+let todosOsVideos = [];
 
 async function componentizarVideo(video) {
     const link = document.createElement('a');
@@ -36,18 +40,42 @@ async function componentizarVideo(video) {
     secaoFeed.appendChild(link);
 }
 
-async function carregarVideos() {
-    const resposta = await fetch('/feed/videos');
-    const listaVideos = await resposta.json();
+function exibirVideos(videos) {
+    const cardsAnteriores = secaoFeed.querySelectorAll('.card-video-link');
+    cardsAnteriores.forEach(card => card.remove());
 
-    if (listaVideos.length === 0) {
+    if (videos.length === 0) {
         mensagemFeedVazio.hidden = false;
         return;
     }
 
-    listaVideos.forEach(video => {
+    mensagemFeedVazio.hidden = true;
+    videos.forEach(video => {
         componentizarVideo(video);
     });
 }
+
+function pesquisarVideos() {
+    const termo = inputPesquisa.value.trim().toLowerCase();
+    const videosFiltrados = todosOsVideos.filter(video =>
+        video.titulo.toLowerCase().includes(termo)
+    );
+    exibirVideos(videosFiltrados);
+}
+
+async function carregarVideos() {
+    const resposta = await fetch('/feed/videos');
+    todosOsVideos = await resposta.json();
+
+    exibirVideos(todosOsVideos);
+}
+
+botaoPesquisar.addEventListener('click', pesquisarVideos);
+
+inputPesquisa.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Enter') {
+        pesquisarVideos();
+    }
+});
 
 carregarVideos();
