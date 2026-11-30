@@ -102,6 +102,10 @@ h3 {
     background-color: #cc0000;
 }
 
+header div a#botaoMeusVideos {
+    color: white;
+}
+
 @media (max-width: 480px) {
     h1 {
         font-size: 46px;

@@ -171,13 +171,23 @@ header div:has(> #botaoMeusVideos) a {
     display: none;
 }
 
-header div:has(> #botaoMeusVideos) a img {
+header div:has(> #botaoMeusVideos) .perfil-link {
     width: 44px;
     height: 44px;
     border-radius: 50%;
     border: 2px solid #757575;
     padding: 2px;
     background-color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header div:has(> #botaoMeusVideos) .perfil-link img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
     object-fit: cover;
     display: block;
 }
@@ -302,6 +312,7 @@ header div:has(> #botaoMeusVideos) a img {
 }
 
 .campo-formulario input[type="text"],
+.campo-formulario input[type="url"],
 .campo-formulario textarea {
     width: 100%;
     padding: 10px 12px;
@@ -321,6 +332,7 @@ header div:has(> #botaoMeusVideos) a img {
 }
 
 .campo-formulario input[type="text"]:focus,
+.campo-formulario input[type="url"]:focus,
 .campo-formulario textarea:focus {
     border-color: #888888;
 }
@@ -586,6 +598,10 @@ header div:has(> #botaoMeusVideos) a img {
 #lista-meus-videos [id*="Excluir"]:active,
 #lista-meus-videos [id*="excluir"]:active {
     background-color: #b80000;
+}
+
+header div a#botaoMeusVideos {
+    color: white;
 }
 
 /* Responsividade */
