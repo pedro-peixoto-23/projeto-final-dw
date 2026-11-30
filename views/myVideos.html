@@ -1,125 +1,160 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TubeTube</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TubeTube</title>
 
-    <link rel="icon" href="../public/images/TubeTube.png">
-    <link rel="stylesheet" href="../public/css/myVideos.css">
-</head>
+        <link rel="icon" href="/images/TubeTube.png">
+        <link rel="stylesheet" href="/css/myVideos.css">
+    </head>
 
-<body>
-    <header>
-        <a href="feed.html">
-            <img src="../public/images/TubeTube.png" alt="TubeTube Logo">
-            <h1>TubeTube</h1>
-        </a>
-
-        <div>
-            <input id="pesquisa" type="search" placeholder="Pesquisar vídeos">
-            <button id="botaoPesquisar" type="button">
-                <img src="../public/images/lupa.png" alt="Pesquisar">
-            </button>
-        </div>
-
-        <div>
-            <button id="botaoMeusVideos" type="button">Meus vídeos</button>
-            <a href="index.html" class="perfil-link" title="Trocar usuário">
-                <span id="nomeUsuarioLogado" class="usuario-logado"></span>
-                <img src="../public/images/perfil.png" alt="Perfil">
+    <body>
+        <header>
+            <a href="/feed">
+                <img src="/images/TubeTube.png" alt="TubeTube Logo">
+                <h1>TubeTube</h1>
             </a>
-        </div>
-    </header>
 
-    <section id="meus-videos-container">
-        <h2>Meus vídeos</h2>
-        <button id="botaoAdicionarVideo" type="button">Adicionar novo vídeo</button>
-
-        <dialog id="modal-novo-video" class="modal-video" aria-labelledby="tituloModalNovoVideo">
-            <form id="form-novo-video" class="painel-formulario" enctype="multipart/form-data">
-                <div class="modal-cabecalho">
-                    <h3 id="tituloModalNovoVideo">Publicar novo vídeo</h3>
-                    <button type="button" id="botaoFecharModalNovoVideo" class="btn-fechar-modal"
-                        aria-label="Fechar modal">&times;</button>
-                </div>
-
-                <div class="campo-formulario">
-                    <label for="novoVideoMiniatura">Imagem de miniatura</label>
-                    <input type="file" id="novoVideoMiniatura" name="miniatura" accept="image/*" required>
-                </div>
-
-                <div class="campo-formulario">
-                    <label for="novoVideoArquivo">Arquivo de vídeo</label>
-                    <input type="file" id="novoVideoArquivo" name="video" accept="video/*" required>
-                </div>
-
-                <div class="campo-formulario">
-                    <label for="novoVideoTitulo">Título</label>
-                    <input type="text" id="novoVideoTitulo" name="titulo" placeholder="Digite o título do vídeo"
-                        required>
-                </div>
-
-                <div class="campo-formulario">
-                    <label for="novoVideoDescricao">Descrição</label>
-                    <textarea id="novoVideoDescricao" name="descricao" rows="4"
-                        placeholder="Digite a descrição do vídeo" required></textarea>
-                </div>
-
-                <div class="acoes-formulario">
-                    <button type="submit" class="btn-confirmar">Publicar vídeo</button>
-                    <button type="button" id="botaoCancelarNovoVideo" class="btn-cancelar">Cancelar</button>
-                </div>
-            </form>
-        </dialog>
-
-        <form id="form-editar-video" class="painel-formulario" hidden>
-            <h3>Editar vídeo</h3>
-            <input type="hidden" id="editarVideoId" name="id">
-
-            <div class="campo-formulario">
-                <label for="editarVideoTitulo">Título</label>
-                <input type="text" id="editarVideoTitulo" name="titulo" placeholder="Novo título do vídeo" required>
+            <div>
+                <a href="/myvideos" id="botaoMeusVideos">Meus vídeos</a>
+                <form action="/sair-sessao" method="POST">
+                    <button id="botao-sair" class="perfil-link" type="submit" title="Sair">
+                        <img src="/images/perfil.png" alt="Perfil">
+                    </button>
+                </form>
             </div>
+        </header>
 
-            <div class="campo-formulario">
-                <label for="editarVideoDescricao">Descrição</label>
-                <textarea id="editarVideoDescricao" name="descricao" rows="4" placeholder="Nova descrição do vídeo"
-                    required></textarea>
-            </div>
+        <section id="meus-videos-container">
+            <h2>Meus vídeos</h2>
+            <button id="botaoAdicionarVideo" type="button">Adicionar novo vídeo</button>
 
-            <div class="acoes-formulario">
-                <button type="submit" class="btn-confirmar">Salvar alterações</button>
-                <button type="button" id="botaoCancelarEditarVideo" class="btn-cancelar">Cancelar</button>
-            </div>
-        </form>
-
-        <p id="mensagemSemVideos" class="mensagem-vazia" hidden>Você ainda não publicou nenhum vídeo.</p>
-
-        <div id="lista-meus-videos">
-            <article class="card-meu-video">
-                <a class="meu-video-link" href="#">
-                    <img class="video-miniatura" src="../public/images/TubeTube.png" alt="">
-                    <div>
-                        <h3 class="video-titulo">ATTACK ON TITAN</h3>
-                        <p class="video-visualizacoes">1090</p>
+            <dialog id="modal-novo-video" class="modal-video" aria-labelledby="tituloModalNovoVideo">
+                <form id="form-novo-video" class="painel-formulario" enctype="multipart/form-data">
+                    <div class="modal-cabecalho">
+                        <h3 id="tituloModalNovoVideo">Publicar novo vídeo</h3>
+                        <button type="button" id="botaoFecharModalNovoVideo" class="btn-fechar-modal" aria-label="Fechar modal">&times;</button>
                     </div>
-                </a>
 
-                <div class="acoes-meu-video">
-                    <button type="button" class="btn-editar">Editar</button>
-                    <button type="button" class="btn-excluir">Excluir</button>
-                </div>
-            </article>
+                    <div class="campo-formulario">
+                        <label for="novoVideoMiniatura">Imagem de miniatura</label>
+                        <input type="file" id="novoVideoMiniatura" name="miniatura" accept="image/*" required>
+                    </div>
 
-            <template id="template-meu-video">
-                <article class="card-meu-video">
+                    <div class="campo-formulario">
+                        <label>Origem do vídeo</label>
+
+                        <label>
+                            <input type="radio" name="tipoVideo" value="arquivo" checked>
+                            Arquivo
+                        </label>
+
+                        <label>
+                            <input type="radio" name="tipoVideo" value="link">
+                            Link
+                        </label>
+                    </div>
+
+                    <div class="campo-formulario" id="campoArquivo">
+                        <label for="novoVideoArquivo">Arquivo de vídeo</label>
+                        <input type="file" id="novoVideoArquivo" name="video" accept="video/*" required>
+                    </div>
+
+                    <div class="campo-formulario" id="campoLink" hidden>
+                        <label for="novoVideoLink">Endereço do vídeo</label>
+                        <input type="url" id="novoVideoLink" name="linkVideo"
+                            placeholder="Cole o endereço do vídeo aqui" disabled>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="novoVideoTitulo">Título</label>
+                        <input type="text" id="novoVideoTitulo" name="titulo" placeholder="Digite o título do vídeo"
+                            required>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="novoVideoDescricao">Descrição</label>
+                        <textarea id="novoVideoDescricao" name="descricao" rows="4"
+                            placeholder="Digite a descrição do vídeo" required></textarea>
+                    </div>
+
+                    <div class="acoes-formulario">
+                        <button type="submit" class="btn-confirmar">Publicar vídeo</button>
+                        <button type="button" id="botaoCancelarNovoVideo" class="btn-cancelar">Cancelar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            
+            <dialog id="modal-editar-video" class="modal-video" aria-labelledby="tituloModalEdicaoVideo">
+                <form id="form-editar-video" class="painel-formulario" enctype="multipart/form-data">
+                    <h3 id="tituloModalEdicaoVideo">Editar vídeo</h3>
+                    <input type="hidden" id="editarVideoId" name="id">
+
+                    <div class="campo-formulario">
+                        <label for="edicaoVideoMiniatura">Nova imagem de miniatura (opcional)</label>
+                        <input type="file" id="edicaoVideoMiniatura" name="miniatura" accept="image/*">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label>Vídeo</label>
+
+                        <label>
+                            <input type="radio" name="tipoVideo" value="manter" checked>
+                            Manter vídeo atual
+                        </label>
+
+                        <label>
+                            <input type="radio" name="tipoVideo" value="arquivo">
+                            Substituir por arquivo
+                        </label>
+
+                        <label>
+                            <input type="radio" name="tipoVideo" value="link">
+                            Substituir por link
+                        </label>
+                    </div>
+
+                    <div class="campo-formulario" id="edicaoCampoArquivo" hidden>
+                        <label for="edicaoVideoArquivo">Novo arquivo de vídeo</label>
+                        <input type="file" id="edicaoVideoArquivo" name="video" accept="video/*" disabled>
+                    </div>
+
+                    <div class="campo-formulario" id="edicaoCampoLink" hidden>
+                        <label for="edicaoVideoLink">Novo endereço do vídeo</label>
+                        <input type="url" id="edicaoVideoLink" name="linkVideo"
+                            placeholder="Cole o endereço do vídeo aqui" disabled>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="editarVideoTitulo">Título</label>
+                        <input type="text" id="editarVideoTitulo" name="titulo"
+                            placeholder="Novo título do vídeo" required>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="editarVideoDescricao">Descrição</label>
+                        <textarea id="editarVideoDescricao" name="descricao" rows="4"
+                            placeholder="Nova descrição do vídeo" required></textarea>
+                    </div>
+
+                    <div class="acoes-formulario">
+                        <button type="submit" class="btn-confirmar">Salvar alterações</button>
+                        <button type="button" id="botaoCancelarEditarVideo" class="btn-cancelar">Cancelar</button>
+                    </div>
+                </form>
+            </dialog>
+
+
+            <div id="lista-meus-videos">
+                <!-- <article class="card-meu-video">
                     <a class="meu-video-link" href="#">
-                        <img class="video-miniatura" src="" alt="">
+                        <img class="video-miniatura" src="/images/TubeTube.png" alt="">
                         <div>
-                            <h3 class="video-titulo"></h3>
-                            <p class="video-visualizacoes"></p>
+                            <h3 class="video-titulo">ATTACK ON TITAN</h3>
+                            <p class="video-visualizacoes">1090 visualizações</p>
                         </div>
                     </a>
 
@@ -127,36 +162,15 @@
                         <button type="button" class="btn-editar">Editar</button>
                         <button type="button" class="btn-excluir">Excluir</button>
                     </div>
-                </article>
-            </template>
-        </div>
-    </section>
+                </article> -->
+            </div>
+        </section>
 
-    <script>
-        const botaoAdicionarVideo = document.getElementById('botaoAdicionarVideo');
-        const modalNovoVideo = document.getElementById('modal-novo-video');
-        const botaoCancelarNovoVideo = document.getElementById('botaoCancelarNovoVideo');
-        const botaoFecharModalNovoVideo = document.getElementById('botaoFecharModalNovoVideo');
-
-        botaoAdicionarVideo.addEventListener('click', () => {
-            modalNovoVideo.showModal();
-        });
-
-        botaoCancelarNovoVideo.addEventListener('click', () => {
-            modalNovoVideo.close();
-        });
-
-        botaoFecharModalNovoVideo.addEventListener('click', () => {
-            modalNovoVideo.close();
-        });
-
-        modalNovoVideo.addEventListener('click', (event) => {
-            if (event.target === modalNovoVideo) {
-                modalNovoVideo.close();
-            }
-        });
-    </script>
-
-</body>
+        <script src="/js/myvideos-variaveis.js"></script>
+        <script src="/js/myvideos-componentizacao.js"></script>
+        <script src="/js/myvideos-modal-adicionar-video.js"></script>
+        <script src="/js/myvideos-excluir-videos.js"></script>
+        <script src="/js/myvideos-modal-editar-video.js"></script>
+    </body>
 
 </html>

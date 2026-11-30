@@ -1,133 +1,92 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TubeTube</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TubeTube</title>
 
-    <link rel="icon" href="../public/images/TubeTube.png">
-    <link rel="stylesheet" href="../public/css/video.css">
-</head>
+        <link rel="icon" href="/images/TubeTube.png">
+        <link rel="stylesheet" href="/css/video.css">
+    </head>
 
-<body>
-    <header>
-        <a href="feed.html">
-            <img src="../public/images/TubeTube.png" alt="TubeTube Logo">
-            <h1>TubeTube</h1>
-        </a>
-
-        <div>
-            <input id="pesquisa" type="search" placeholder="Pesquisar vídeos">
-            <button id="botaoPesquisar" type="button">
-                <img src="../public/images/lupa.png" alt="Pesquisar">
-            </button>
-        </div>
-
-        <div>
-            <button id="botaoMeusVideos" type="button">Meus vídeos</button>
-            <a href="index.html" class="perfil-link" title="Trocar usuário">
-                <span id="nomeUsuarioLogado" class="usuario-logado"></span>
-                <img src="../public/images/perfil.png" alt="Perfil">
+    <body>
+        <header>
+            <a href="/feed">
+                <img src="/images/TubeTube.png" alt="TubeTube Logo">
+                <h1>TubeTube</h1>
             </a>
-        </div>
-    </header>
 
-    <section id="player-container">
-        <video id="video-player" src="" controls></video>
-
-        <div>
             <div>
-                <h2 id="videoTitulo">ATTACK ON TITAN</h2>
-                <p id="videoVisualizacoes">1090</p>
+                <a href="/myvideos" id="botaoMeusVideos">Meus vídeos</a>
+                <form action="/sair-sessao" method="POST">
+                    <button id="botao-sair" class="perfil-link" type="submit" title="Sair">
+                        <img src="/images/perfil.png" alt="Perfil">
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <section id="player-container">
+            <video id="video-player" src="" controls></video>
+
+            <div>
+                <div>
+                    <h2 id="videoTitulo"></h2>
+                    <p id="videoVisualizacoes"></p>
+                </div>
+
+                <div>
+                    <button id="botaoCurtir" type="button" aria-pressed="false">
+                        
+                    </button>
+                    <span id="videoCurtidas">20</span>
+                </div>
             </div>
 
             <div>
-                <button id="botaoCurtir" type="button" aria-pressed="false">
-                    <img src="../public/images/coracao.png" alt="Curtir">
-                </button>
-                <span id="videoCurtidas">20</span>
+                <img id="canalFoto" src="/images/perfil.png" alt="Foto do canal">
+                <h3 id="canalNome"></h3>
             </div>
-        </div>
+        </section>
 
-        <div>
-            <img id="canalFoto" src="../public/images/perfil.png" alt="Foto do canal">
-            <h3 id="canalNome">OTAKU</h3>
-        </div>
-    </section>
+        <section id="descricao-container">
+            <h3>Descrição</h3>
+            <p id="videoDescricao"></p>
+        </section>
 
-    <section id="descricao-container">
-        <h3>Descrição</h3>
-        <p id="videoDescricao">DEIXA O LIKE</p>
-    </section>
+        <section id="comentarios-container">
+            <h3>Comentários (<span id="totalComentarios"></span>)</h3>
 
-    <section id="comentarios-container">
-        <h3>Comentários (<span id="totalComentarios">1</span>)</h3>
+            <button id="botaoAdicionarComentario" type="button">Adicionar comentário</button>
 
-        <button id="botaoAdicionarComentario" type="button">Adicionar comentário</button>
+            <dialog id="modal-comentario" class="modal-comentario" aria-labelledby="tituloModalComentario">
+                <form id="form-comentario" class="painel-comentario-form">
+                    <div class="modal-cabecalho">
+                        <h3 id="tituloModalComentario">Adicionar comentário</h3>
+                        <button type="button" id="botaoFecharModalComentario" class="btn-fechar-modal"
+                            aria-label="Fechar modal">&times;</button>
+                    </div>
 
-        <dialog id="modal-comentario" class="modal-comentario" aria-labelledby="tituloModalComentario">
-            <form id="form-comentario" class="painel-comentario-form">
-                <div class="modal-cabecalho">
-                    <h3 id="tituloModalComentario">Adicionar comentário</h3>
-                    <button type="button" id="botaoFecharModalComentario" class="btn-fechar-modal"
-                        aria-label="Fechar modal">&times;</button>
-                </div>
+                    <label for="textoComentario">Novo comentário</label>
+                    <textarea id="textoComentario" name="conteudo" rows="4" placeholder="Escreva seu comentário..."
+                        required></textarea>
+                    <div class="acoes-comentario-form">
+                        <button type="submit" class="btn-confirmar">Publicar comentário</button>
+                        <button type="button" id="botaoCancelarComentario" class="btn-cancelar">Cancelar</button>
+                    </div>
+                </form>
+            </dialog>
 
-                <label for="textoComentario">Novo comentário</label>
-                <textarea id="textoComentario" name="conteudo" rows="4" placeholder="Escreva seu comentário..."
-                    required></textarea>
-                <div class="acoes-comentario-form">
-                    <button type="submit" class="btn-confirmar">Publicar comentário</button>
-                    <button type="button" id="botaoCancelarComentario" class="btn-cancelar">Cancelar</button>
-                </div>
-            </form>
-        </dialog>
+            <p id="mensagemSemComentarios" class="mensagem-vazia" hidden>Ainda não há comentários neste vídeo.</p>
 
-        <p id="mensagemSemComentarios" class="mensagem-vazia" hidden>Ainda não há comentários neste vídeo.</p>
+            <div id="listaComentarios">
+                
+            </div>
+        </section>
 
-        <div id="listaComentarios">
-            <article class="card-comentario">
-                <h4 class="comentario-autor">Usuário</h4>
-                <p class="comentario-texto">Comentário de exemplo no vídeo.</p>
-                <button type="button" class="btn-excluir">Excluir</button>
-            </article>
-
-            <template id="template-comentario">
-                <article class="card-comentario">
-                    <h4 class="comentario-autor"></h4>
-                    <p class="comentario-texto"></p>
-                    <button type="button" class="btn-excluir">Excluir</button>
-                </article>
-            </template>
-        </div>
-    </section>
-
-    <script>
-        const botaoAdicionarComentario = document.getElementById('botaoAdicionarComentario');
-        const modalComentario = document.getElementById('modal-comentario');
-        const botaoCancelarComentario = document.getElementById('botaoCancelarComentario');
-        const botaoFecharModalComentario = document.getElementById('botaoFecharModalComentario');
-
-        botaoAdicionarComentario.addEventListener('click', () => {
-            modalComentario.showModal();
-        });
-
-        botaoCancelarComentario.addEventListener('click', () => {
-            modalComentario.close();
-        });
-
-        botaoFecharModalComentario.addEventListener('click', () => {
-            modalComentario.close();
-        });
-
-        modalComentario.addEventListener('click', (event) => {
-            if (event.target === modalComentario) {
-                modalComentario.close();
-            }
-        });
-    </script>
-
-</body>
+        <script src="/js/video-modal-comentarios.js"></script>
+        <script src="/js/video.js"></script>
+    </body>
 
 </html>
