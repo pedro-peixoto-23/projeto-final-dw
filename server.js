@@ -191,13 +191,6 @@ app.post('/api/videos/curtida/:idVideo', (request, response) => {
 
     const video = videos.buscarVideo(idVideo);
 
-    if (!video) {
-        response.status(404).json({
-            mensagem: 'Vídeo não encontrado.'
-        });
-        return;
-    }
-
     const jaCurtiu = videos.alternarCurtida(idVideo, nomeUsuario);
 
     response.json({
@@ -224,13 +217,6 @@ app.post('/api/videos/comentarios/adicionar/:idVideo', (request, response) => {
 
     const video = videos.buscarVideo(idVideo);
 
-    if (!video) {
-        response.status(404).json({
-            mensagem: 'Vídeo não encontrado.'
-        });
-        return;
-    }
-
     videos.adicionarComentario(idVideo, nomeUsuario, textoComentario.trim());
 
     response.json({
@@ -254,23 +240,9 @@ app.delete('/api/videos/:idVideo/comentarios/:idComentario', (request, response)
 
     const video = videos.buscarVideo(idVideo);
 
-    if (!video) {
-        response.status(404).json({
-            mensagem: 'Vídeo não encontrado.'
-        });
-        return;
-    }
-
     const comentario = video.listaComentarios.find(
         comentario => comentario.id === idComentario
     );
-
-    if (!comentario || comentario.proprietario !== nomeUsuario) {
-        response.status(403).json({
-            mensagem: 'Você não pode excluir este comentário.'
-        });
-        return;
-    }
 
     videos.removerComentario(idVideo, idComentario);
 
