@@ -10,9 +10,12 @@ const videoComentarios = document.getElementById('listaComentarios');
 const modalFormularioComentarios = document.getElementById('modal-comentario');
 const formularioComentarioModal = document.getElementById('form-comentario');
 const textoComentarioModal = document.getElementById('textoComentario');
+const mensagemSemComentarios = document.getElementById('mensagemSemComentarios');
 
 const parametrosURL = new URLSearchParams(window.location.search);
+
 const idVideo = parametrosURL.get('id');
+
 let nomeUsuarioAtual = null;
 
 async function buscarUsuarioAtual() {
@@ -69,7 +72,7 @@ function criarCardComentario(comentario) {
         botaoExcluir.textContent = 'Excluir';
 
         botaoExcluir.addEventListener('click', () => {
-            excluirComentario(comentario.id, card);
+            excluirComentario(comentario.id);
         });
 
         card.appendChild(botaoExcluir);
@@ -79,6 +82,15 @@ function criarCardComentario(comentario) {
 }
 
 function carregarTodosComentarios(listaComentarios) {
+    videoComentarios.innerHTML = ``;
+
+    if (listaComentarios.length === 0) {
+        mensagemSemComentarios.hidden = false;
+        return;
+    }
+
+    mensagemSemComentarios.hidden = true;
+
     listaComentarios.forEach(comentario => {
         const cardComentario = criarCardComentario(comentario);
         videoComentarios.appendChild(cardComentario);
@@ -86,8 +98,13 @@ function carregarTodosComentarios(listaComentarios) {
 }
 
 async function carregarInformacoesVideo() {
-    const resposta = await fetch(`/api/videos?id=${idVideo}`);
+    const resposta = await fetch(`/api/videos/${idVideo}`);
     const dados = await resposta.json();
+
+    if (!resposta.ok) {
+        alert(dados.mensagem);
+        return;
+    }
 
     const video = dados.video;
 
@@ -106,7 +123,7 @@ async function carregarInformacoesVideo() {
 }
 
 async function botaoCurtirPressionado() {
-    const resposta = await fetch(`/api/videos/curtida?id=${idVideo}`, {
+    const resposta = await fetch(`/api/videos/curtida/${idVideo}`, {
         method: 'POST'
     });
 
@@ -123,7 +140,7 @@ async function botaoCurtirPressionado() {
 }
 
 async function adicionarComentario(textoComentario) {
-    const resposta = await fetch(`/api/videos/comentario/adicionar?idVideo=${idVideo}`, {
+    const resposta = await fetch(`/api/videos/comentarios/adicionar/${idVideo}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -140,20 +157,18 @@ async function adicionarComentario(textoComentario) {
         return;
     }
 
-    const novoCardComentario = criarCardComentario(dados.comentario);
-    videoComentarios.appendChild(novoCardComentario);
+    carregarTodosComentarios(dados.listaComentarios);
+    atualizarQtdComentarios(dados.listaComentarios.length);
 
-    atualizarQtdComentarios(dados.quantidadeComentarios);
     textoComentarioModal.value = '';
+
     modalFormularioComentarios.close();
 }
 
-async function excluirComentario(idComentario, card) {
-    const resposta = await fetch(`/api/videos/${idVideo}/comentarios/${idComentario}`,
-        {
-            method: 'DELETE'
-        }
-    );
+async function excluirComentario(idComentario) {
+    const resposta = await fetch(`/api/videos/${idVideo}/comentarios/${idComentario}`, {
+        method: 'DELETE'
+    });
 
     const dados = await resposta.json();
 
@@ -162,8 +177,8 @@ async function excluirComentario(idComentario, card) {
         return;
     }
 
-    card.remove();
-    atualizarQtdComentarios(dados.quantidadeComentarios);
+    carregarTodosComentarios(dados.listaComentarios);
+    atualizarQtdComentarios(dados.listaComentarios.length);
 }
 
 botaoCurtir.addEventListener('click', () => {

@@ -1,10 +1,16 @@
+// IMPORTAÇÕES
+
 const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const session = require('express-session');
+
 const usuarios = require('./models/usuarios');
 const videos = require('./models/videos');
+
+
+// CONFIGURAÇÕES DO SERVIDOR
 
 const app = express();
 
@@ -19,6 +25,9 @@ app.use(
     })
 );
 
+
+// CONFIGURAÇÕES DE UPLOAD
+
 const pastaUploads = path.join(__dirname, 'uploads');
 
 if (!fs.existsSync(pastaUploads)) {
@@ -32,43 +41,25 @@ const storage = multer.diskStorage({
 
     filename: (request, file, callback) => {
         const nome = Date.now() + path.extname(file.originalname);
+
         callback(null, nome);
     }
 });
 
 const upload = multer({
-    storage: storage,
-
-    limits: {
-        fileSize: 500 * 1024 * 1024
-    }
+    storage: storage
 });
 
-// ACESSO A ARQUIVOS
+
+// ACESSO A ARQUIVOS ESTÁTICOS
 
 app.use('/', express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(pastaUploads));
 
-// ROTAS
 
-app.get('/', (request, response) => {
-    if (request.session.nomeUsuarioAtual) {
-        response.redirect('/feed');
-    } else {
-        response.sendFile(__dirname + '/views/index.html');
-    }    
-});
+// ROTAS DE SESSÃO E USUÁRIO
 
-// rota para apresentar o feed
-app.get('/feed', (request, response) => {
-    if (!request.session.nomeUsuarioAtual) {
-        response.redirect('/');
-    } else {
-        response.sendFile(__dirname + '/views/feed.html');
-    }
-});
-
-// rota para cadastrar o usuário na sessão
+// Entrar na sessão
 app.post('/entrar', (request, response) => {
     const nomeUsuario = request.body.nome;
 
@@ -79,22 +70,61 @@ app.post('/entrar', (request, response) => {
     response.redirect('/feed');
 });
 
-// rota para retornar o array de vídeos
-app.get('/feed/videos', (request, response) => {
-    const listaVideos = videos.buscarTodosOsVideos();
+// Buscar o usuário atual
+app.get('/api/usuario-atual', (request, response) => {
+    if (!request.session.nomeUsuarioAtual) {
+        response.status(401).json({
+            mensagem: 'Usuário não identificado.'
+        });
+        return;
+    }
 
-    response.json(listaVideos);
+    response.json({
+        nomeUsuario: request.session.nomeUsuarioAtual
+    });
 });
 
+// Sair da sessão
+app.post('/sair-sessao', (request, response) => {
+    delete request.session.nomeUsuarioAtual;
+
+    response.redirect('/');
+});
+
+
+// ROTAS DE NAVEGAÇÃO
+
+// Apresentar a página inicial
+app.get('/', (request, response) => {
+    if (request.session.nomeUsuarioAtual) {
+        response.redirect('/feed');
+        return;
+    }
+
+    response.sendFile(path.join(__dirname, 'views', 'index.html'));
+});
+
+// Apresentar o feed
+app.get('/feed', (request, response) => {
+    if (!request.session.nomeUsuarioAtual) {
+        response.redirect('/');
+        return;
+    }
+
+    response.sendFile(path.join(__dirname, 'views', 'feed.html'));
+});
+
+// Apresentar a página de gerenciamento de vídeos
 app.get('/myvideos', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.redirect('/');
-    } else {
-        response.sendFile(__dirname + '/views/myVideos.html');
+        return;
     }
+
+    response.sendFile(path.join(__dirname, 'views', 'myVideos.html'));
 });
 
-// rota para acessar um vídeo (passando um parâmetro com o id do vídeo)
+// Apresentar a página de um vídeo
 app.get('/video', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.redirect('/');
@@ -110,28 +140,32 @@ app.get('/video', (request, response) => {
         return;
     }
 
-    response.sendFile(__dirname + '/views/video.html');
+    response.sendFile(path.join(__dirname, 'views', 'video.html'));
 });
 
-app.get('/api/videos', (request, response) => {
+
+// ROTAS DE VISUALIZAÇÃO DE VÍDEOS
+
+// Buscar todos os vídeos
+app.get('/feed/videos', (request, response) => {
+    const listaVideos = videos.buscarTodosOsVideos();
+
+    response.json(listaVideos);
+});
+
+// Buscar um vídeo e registrar a visualização
+app.get('/api/videos/:idVideo', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
-            mensagem: 'Usuário não identificado'
+            mensagem: 'Usuário não identificado.'
         });
         return;
     }
 
-    const idVideo = Number(request.query.id);
+    const idVideo = Number(request.params.idVideo);
     const nomeUsuario = request.session.nomeUsuarioAtual;
 
     const video = videos.buscarVideo(idVideo);
-
-    if (!video) {
-        response.status(404).json({
-            mensagem: 'Vídeo não encontrado'
-        });
-        return;
-    }
 
     videos.adicionarVisualizacao(idVideo, nomeUsuario);
 
@@ -143,22 +177,23 @@ app.get('/api/videos', (request, response) => {
     });
 });
 
-app.post('/api/videos/curtida', (request, response) => {
+// Alternar a curtida de um vídeo
+app.post('/api/videos/curtida/:idVideo', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
-            mensagem: 'Usuário não identificado'
+            mensagem: 'Usuário não identificado.'
         });
         return;
     }
 
-    const idVideo = Number(request.query.id);
+    const idVideo = Number(request.params.idVideo);
     const nomeUsuario = request.session.nomeUsuarioAtual;
 
     const video = videos.buscarVideo(idVideo);
 
     if (!video) {
         response.status(404).json({
-            mensagem: 'Vídeo não encontrado'
+            mensagem: 'Vídeo não encontrado.'
         });
         return;
     }
@@ -171,20 +206,11 @@ app.post('/api/videos/curtida', (request, response) => {
     });
 });
 
-app.get('/api/usuario-atual', (request, response) => {
-    if (!request.session.nomeUsuarioAtual) {
-        response.status(401).json({
-            mensagem: 'Usuário não identificado'
-        });
-        return;
-    }
 
-    response.json({
-        nomeUsuario: request.session.nomeUsuarioAtual
-    });
-});
+// ROTAS DE COMENTÁRIOS
 
-app.post('/api/videos/comentario/adicionar', (request, response) => {
+// Adicionar um comentário
+app.post('/api/videos/comentarios/adicionar/:idVideo', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
             mensagem: 'Usuário não identificado.'
@@ -192,16 +218,9 @@ app.post('/api/videos/comentario/adicionar', (request, response) => {
         return;
     }
 
-    const idVideo = Number(request.query.idVideo);
+    const idVideo = Number(request.params.idVideo);
     const textoComentario = request.body.comentario;
     const nomeUsuario = request.session.nomeUsuarioAtual;
-
-    if (!textoComentario || !textoComentario.trim()) {
-        response.status(400).json({
-            mensagem: 'Digite um comentário.'
-        });
-        return;
-    }
 
     const video = videos.buscarVideo(idVideo);
 
@@ -214,19 +233,17 @@ app.post('/api/videos/comentario/adicionar', (request, response) => {
 
     videos.adicionarComentario(idVideo, nomeUsuario, textoComentario.trim());
 
-    const comentarioAdicionado = video.listaComentarios[video.listaComentarios.length - 1];
-
     response.json({
         mensagem: 'Comentário adicionado!',
-        comentario: comentarioAdicionado,
-        quantidadeComentarios: video.listaComentarios.length
+        listaComentarios: video.listaComentarios
     });
 });
 
+// Excluir um comentário
 app.delete('/api/videos/:idVideo/comentarios/:idComentario', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
-            mensagem: 'Usuário não identificado'
+            mensagem: 'Usuário não identificado.'
         });
         return;
     }
@@ -259,42 +276,14 @@ app.delete('/api/videos/:idVideo/comentarios/:idComentario', (request, response)
 
     response.json({
         mensagem: 'Comentário excluído!',
-        quantidadeComentarios: video.listaComentarios.length
+        listaComentarios: video.listaComentarios
     });
 });
 
-app.post('/api/meus-videos/postar', upload.fields( [ { name: 'miniatura', maxCount: 1 }, { name: 'video', maxCount: 1 } ] ), (request, response) => {
-    if (!request.session.nomeUsuarioAtual) {
-        response.status(401).json({
-            mensagem: 'Usuário não identificado.'
-        });
-        return;
-    }
 
-    const miniatura = `/uploads/${request.files['miniatura'][0].filename}`;
+// ROTAS DE GERENCIAMENTO DE VÍDEOS
 
-
-    const tipoVideo = request.body.tipoVideo;
-    let arquivoVideo;
-
-    if (tipoVideo === 'arquivo') {
-        arquivoVideo = `/uploads/${request.files['video'][0].filename}`;
-    } else {
-        arquivoVideo = request.body.linkVideo;
-    }
-
-    const titulo = request.body.titulo;
-    const descricao = request.body.descricao;
-    const proprietario = request.session.nomeUsuarioAtual;
-
-    const videoAdicionado = videos.adicionarVideo(miniatura, arquivoVideo, titulo, descricao, proprietario, tipoVideo);
-
-    response.json({
-        mensagem: 'Vídeo publicado com sucesso!',
-        videoAdicionado: videoAdicionado
-    });
-});
-
+// Buscar os vídeos do usuário atual
 app.get('/api/meus-videos', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
@@ -310,8 +299,8 @@ app.get('/api/meus-videos', (request, response) => {
     response.json(meusVideos);
 });
 
-
-app.put('/api/videos/editar/:id', upload.fields( [ { name: 'miniatura', maxCount: 1 }, { name: 'video', maxCount: 1 } ] ), (request, response) => {
+// Publicar um vídeo
+app.post('/api/meus-videos/postar', upload.fields([{ name: 'miniatura', maxCount: 1 }, { name: 'video', maxCount: 1 }]), (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
             mensagem: 'Usuário não identificado.'
@@ -319,34 +308,41 @@ app.put('/api/videos/editar/:id', upload.fields( [ { name: 'miniatura', maxCount
         return;
     }
 
-    const idVideo = Number(request.params.id);
     const titulo = request.body.titulo;
     const descricao = request.body.descricao;
-    const nomeUsuario = request.session.nomeUsuarioAtual;
+    const tipoVideo = request.body.tipoVideo;
+    const proprietario = request.session.nomeUsuarioAtual;
 
-    const video = videos.buscarVideo(idVideo);
+    const miniatura = `/uploads/${request.files['miniatura'][0].filename}`;
 
-    if (!video) {
-        response.status(404).json({
-            mensagem: 'Vídeo não encontrado.'
+    let arquivoVideo;
+
+    if (tipoVideo === 'arquivo') {
+        arquivoVideo = `/uploads/${request.files['video'][0].filename}`;
+    } else {
+        arquivoVideo = request.body.linkVideo;
+    }
+
+    const videoAdicionado = videos.adicionarVideo(miniatura, arquivoVideo, titulo, descricao, proprietario, tipoVideo);
+
+    response.json({
+        mensagem: 'Vídeo publicado com sucesso!',
+        videoAdicionado: videoAdicionado
+    });
+});
+
+// Editar um vídeo
+app.put('/api/videos/editar/:idVideo', upload.fields([{ name: 'miniatura', maxCount: 1 }, { name: 'video', maxCount: 1 }]), (request, response) => {
+    if (!request.session.nomeUsuarioAtual) {
+        response.status(401).json({
+            mensagem: 'Usuário não identificado.'
         });
         return;
     }
 
-    if (video.proprietario !== nomeUsuario) {
-        response.status(403).json({
-            mensagem: 'Você não pode editar este vídeo.'
-        });
-        return;
-    }
-
-    if (!titulo || !titulo.trim() || !descricao || !descricao.trim()) {
-        response.status(400).json({
-            mensagem: 'Preencha o título e a descrição.'
-        });
-        return;
-    }
-
+    const idVideo = Number(request.params.idVideo);
+    const titulo = request.body.titulo;
+    const descricao = request.body.descricao;
     const tipoVideo = request.body.tipoVideo;
 
     let miniatura = null;
@@ -370,8 +366,8 @@ app.put('/api/videos/editar/:id', upload.fields( [ { name: 'miniatura', maxCount
     });
 });
 
-
-app.delete('/api/meus-videos/remover/:id', (request, response) => {
+// Excluir um vídeo
+app.delete('/api/meus-videos/remover/:idVideo', (request, response) => {
     if (!request.session.nomeUsuarioAtual) {
         response.status(401).json({
             mensagem: 'Usuário não identificado.'
@@ -379,23 +375,14 @@ app.delete('/api/meus-videos/remover/:id', (request, response) => {
         return;
     }
 
-    const idVideo = Number(request.params.id);
-    const nomeUsuario = request.session.nomeUsuarioAtual;
+    const idVideo = Number(request.params.idVideo);
 
     const video = videos.buscarVideo(idVideo);
 
-    if (!video) {
-        response.status(404).json({
-            mensagem: 'Vídeo não encontrado.'
-        });
-        return;
-    }
+    fs.unlinkSync(path.join(pastaUploads, path.basename(video.miniatura)));
 
-    if (video.proprietario !== nomeUsuario) {
-        response.status(403).json({
-            mensagem: 'Você não pode excluir este vídeo.'
-        });
-        return;
+    if (video.video.startsWith('/uploads/')) {
+        fs.unlinkSync(path.join(pastaUploads, path.basename(video.video)));
     }
 
     videos.removerVideo(idVideo);
@@ -405,11 +392,8 @@ app.delete('/api/meus-videos/remover/:id', (request, response) => {
     });
 });
 
-app.post('/sair-sessao', (request, response) => {
-    delete request.session.nomeUsuarioAtual;
 
-    response.redirect('/');
-});
+// INICIALIZAÇÃO DO SERVIDOR
 
 app.listen(3000, '0.0.0.0', () => {
     console.log('Servidor iniciado!');

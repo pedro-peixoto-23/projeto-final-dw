@@ -1,4 +1,4 @@
-async function excluirVideo(idVideo, card) {
+async function excluirVideo(idVideo) {
     const confirmar = confirm('Deseja realmente excluir este vídeo?');
 
     if (!confirmar) {
@@ -16,7 +16,7 @@ async function excluirVideo(idVideo, card) {
         return;
     }
 
-    card.remove();
+    await carregarTodosMeusVideos();
 
     alert(dados.mensagem);
 }
