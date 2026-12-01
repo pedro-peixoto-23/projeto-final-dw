@@ -17,33 +17,29 @@ class Video {
         this.listaUsuariosQueVisualizaram = [];
         this.listaUsuariosQueCurtiram = [];
         this.listaComentarios = [];
+        this.proximoIDComentario = 1;
         this.dataPublicacao = new Date().toLocaleDateString('pt-BR');
     }
 }
 
 let listaVideos = [];
+let proximoIDVideo = 1;
 
 
 function gerarIDVideo() {
-    if (listaVideos.length === 0) {
-        return 1;
-    }
+    const id = proximoIDVideo;
 
-    const posicaoUltimoElemento = listaVideos.length - 1;
-    const id = listaVideos[posicaoUltimoElemento].id + 1;
+    proximoIDVideo += 1;
 
     return id;
 }
 
 function gerarIDComentario(idVideo) {
-    const video = listaVideos.find(video => video.id === idVideo);
+    const video = buscarVideo(idVideo);
 
-    if (!video || video.listaComentarios.length === 0) {
-        return 1;
-    }
+    const id = video.proximoIDComentario;
 
-    const posicaoUltimoElemento = video.listaComentarios.length - 1;
-    const id = video.listaComentarios[posicaoUltimoElemento].id + 1;
+    video.proximoIDComentario += 1;;
 
     return id;
 }

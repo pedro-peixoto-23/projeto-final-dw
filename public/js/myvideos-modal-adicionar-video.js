@@ -1,5 +1,5 @@
 function atualizarCamposVideo() {
-    const tipoSelecionado = document.querySelector('input[name="tipoVideo"]:checked').value;
+    const tipoSelecionado = document.querySelector('#form-novo-video input[name="tipoVideo"]:checked').value;
 
     if (tipoSelecionado === 'arquivo') {
         campoArquivo.hidden = false;

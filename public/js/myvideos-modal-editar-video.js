@@ -7,6 +7,9 @@ function atualizarCamposEdicaoVideo() {
 
         edicaoVideoArquivo.disabled = true;
         edicaoVideoLink.disabled = true;
+
+        edicaoVideoArquivo.required = false;
+        edicaoVideoLink.required = false;
     }
 
     if (tipoSelecionado === 'arquivo') {
@@ -15,6 +18,9 @@ function atualizarCamposEdicaoVideo() {
 
         edicaoVideoArquivo.disabled = false;
         edicaoVideoLink.disabled = true;
+
+        edicaoVideoArquivo.required = true;
+        edicaoVideoLink.required = false;
     }
 
     if (tipoSelecionado === 'link') {
@@ -23,6 +29,9 @@ function atualizarCamposEdicaoVideo() {
 
         edicaoVideoArquivo.disabled = true;
         edicaoVideoLink.disabled = false;
+
+        edicaoVideoArquivo.required = false;
+        edicaoVideoLink.required = true;
     }
 }
 
@@ -32,11 +41,9 @@ edicaoOpcoesTipoVideo.forEach(opcao => {
 
 
 let videoEmEdicao;
-let cardEmEdicao;
 
-function editarVideo(video, card) {
+function editarVideo(video) {
     videoEmEdicao = video;
-    cardEmEdicao = card;
 
     formularioEditarVideo.reset();
 

@@ -37,7 +37,7 @@ function criarCardMeuVideo(video) {
     botaoEditar.textContent = 'Editar';
 
     botaoEditar.addEventListener('click', () => {
-        editarVideo(video, card);
+        editarVideo(video);
     });
 
     const botaoExcluir = document.createElement('button');
@@ -46,7 +46,7 @@ function criarCardMeuVideo(video) {
     botaoExcluir.textContent = 'Excluir';
 
     botaoExcluir.addEventListener('click', () => {
-        excluirVideo(video.id, card);
+        excluirVideo(video.id);
     });
 
     acoes.appendChild(botaoEditar);

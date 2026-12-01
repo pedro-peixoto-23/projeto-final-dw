@@ -1,9 +1,11 @@
 // Gerais
+
 const botaoAdicionarVideo = document.getElementById('botaoAdicionarVideo');
 const conteinerMeusVideos = document.getElementById('lista-meus-videos');
 
 
 // Modal para adicionar novo vídeo
+
 const modalNovoVideo = document.getElementById('modal-novo-video');
 const botaoCancelarNovoVideo = document.getElementById('botaoCancelarNovoVideo');
 const botaoFecharModalNovoVideo = document.getElementById('botaoFecharModalNovoVideo');
@@ -15,7 +17,7 @@ const campoLink = document.getElementById('campoLink');
 const inputArquivo = document.getElementById('novoVideoArquivo');
 const inputLink = document.getElementById('novoVideoLink');
 
-const opcoesTipoVideo = document.querySelectorAll('input[name="tipoVideo"]');
+const opcoesTipoVideo = document.querySelectorAll('#form-novo-video input[name="tipoVideo"]');
 
 
 // Modal para editar vídeo
